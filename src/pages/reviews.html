@@ -1,0 +1,52 @@
+<!--
+title: Patient Reviews | Okotoks Dental
+description: Read what patients say about Okotoks Dental on Google, Facebook and RateMDs, leave a review of your own, or watch our short video to get to know us.
+nav: reviews.html
+-->
+<style>
+.choose{display:grid;gap:.75rem;margin:1.25rem 0}
+@media (max-width:46rem){.choose .btn{width:100%}}
+</style>
+<section class="page-top">
+  <div class="wrap">
+    <div class="photo frame">
+      <button class="video" type="button" data-video="LdIIrxSXL7o" data-title="Get to know Okotoks Dental">
+        {{img video-poster | | (max-width:46rem) 100vw, 50vw}}
+        <span class="play"><b>Get to know us</b></span>
+      </button>
+    </div>
+    <div class="text">
+      <h1>Hear it from our patients</h1>
+      {{tagline}}
+      <p class="lead">Press play to hear from our team and some of the people we look after. Then read a review, or write your own.</p>
+      <div class="actions"><a class="btn" href="#read">Read a review</a><a class="btn plain" href="#leave">Leave a review</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split wide-left top">
+    <div id="read">
+      <h2 style="margin-bottom:1.1rem">Read a review</h2>
+      <ul class="rows">
+        <li><a href="https://www.google.com/maps/search/?api=1&amp;query=Okotoks+Dental+55+Riverside+Gate+Okotoks"><strong>Google</strong><span>Reviews of the clinic on our Google listing</span></a></li>
+        <li><a href="https://www.facebook.com/pg/OkotoksDental2014/reviews/"><strong>Facebook</strong><span>Recommendations on our Facebook page</span></a></li>
+        <li><a href="https://www.ratemds.com/doctor-ratings/dr-justin-comfort-okotoks-ab-ca"><strong>RateMDs</strong><span>Reviews of Dr. Justin Comfort</span></a></li>
+        <li><a href="https://www.ratemds.com/doctor-ratings/dr-brandon-comfort-calgary-ab-ca"><strong>RateMDs</strong><span>Reviews of Dr. Brandon Comfort</span></a></li>
+        <li><a href="https://www.ratemds.com/doctor-ratings/dr-shayla-porter-calgary-ab-ca/"><strong>RateMDs</strong><span>Reviews of Dr. Shayla Porter</span></a></li>
+      </ul>
+    </div>
+    <div class="aside" id="leave" style="position:static">
+      <h2>Leave a review</h2>
+      <p>Choose the site you already use. You may need to sign in there first.</p>
+      <div class="choose">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Okotoks+Dental+55+Riverside+Gate+Okotoks" style="margin:0">Review us on Google</a>
+        <a class="btn plain" href="https://www.facebook.com/pg/OkotoksDental2014/reviews/" style="margin:0">Review us on Facebook</a>
+      </div>
+      <p>On RateMDs, reviews are for one dentist: <a href="https://www.ratemds.com/doctor-ratings/dr-justin-comfort-okotoks-ab-ca">Dr. Justin</a>, <a href="https://www.ratemds.com/doctor-ratings/dr-brandon-comfort-calgary-ab-ca">Dr. Brandon</a> or <a href="https://www.ratemds.com/doctor-ratings/dr-shayla-porter-calgary-ab-ca/">Dr. Shayla</a>.</p>
+      <p class="soft">Reviews are public, so leave out any health details you would rather keep private.</p>
+    </div>
+  </div>
+</section>
+
+<section class="book-strip river"><div class="wrap"><div><h2>Something we could have done better?</h2><p style="margin-top:.4rem">Please tell us directly, so we can talk it through with you.</p></div><div class="actions"><a class="btn" href="tel:+14039386684">Call 403-938-6684</a><a class="btn plain" href="mailto:admin@okotoksdental.com">Email us</a></div></div></section>

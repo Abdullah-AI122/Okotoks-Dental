@@ -1,0 +1,89 @@
+<!--
+title: Office Tour: 55 Riverside Gate | Okotoks Dental
+description: See inside our Riverside Gate clinic before your visit: the front desk, the fireplace lounge, bright treatment rooms and the space where our team works.
+nav: office-tour.html
+-->
+<style>
+.tour>*{aspect-ratio:auto;overflow:visible}
+.tour img{height:auto;aspect-ratio:3/2}
+.tour .w5 img{aspect-ratio:1.066}
+.tour img[src*="hallway-artwork"]{object-position:50% 12%}
+.tour figcaption{margin:.4rem 0 .6rem;font-size:var(--small);line-height:1.4;color:var(--soft)}
+.stop{display:grid;grid-template-columns:1fr 1.45fr;gap:.5rem var(--gap);align-items:baseline;margin-bottom:1.25rem}
+@media (max-width:46rem){
+  .stop{grid-template-columns:1fr}
+  .tour>*,.tour .w5,.tour .w7,.tour .w6{grid-column:1/-1;aspect-ratio:auto}
+  .tour .w5 img{aspect-ratio:3/2}
+}
+</style>
+<section class="page-top">
+  <div class="wrap">
+    <div class="photo">{{img cut-front-desk | Five members of our front desk team | (max-width:46rem) 100vw, 50vw | wide | eager}}</div>
+    <div class="text">
+      <h1>Come in and look around</h1>
+      {{tagline}}
+      <p class="lead">We moved to Riverside Gate in 2022. We still have a soft spot for our first home, but we think you will like this one.</p>
+      <div class="actions"><a class="btn" href="{{booking}}">Book online</a><a class="btn plain" href="contact.html#find">Find us</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap split wide-left">
+    {{img reception | Reception with a curved white desk, green chairs, round tables and a dark teal wall feature | (max-width:46rem) 100vw, 60vw}}
+    <div>
+      <h2>Arriving</h2>
+      <p style="margin-top:.75rem">Come to the curved white desk. Say hello and let us know you are here.</p>
+      <p>The green chairs are right beside it. Look for the dark teal band that winds along the wall and ceiling.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="stop"><h2>Waiting</h2><p>There is a sofa by the fire, and cushioned stools for smaller people.</p></div>
+    <div class="photos tour">
+      <figure class="w7">{{img lounge-fireplace | Lounge with a long fireplace in a black wall, a beige sofa, wood tables and small round stools | (max-width:46rem) 100vw, 58vw}}<figcaption>The lounge, with its fireplace, sofa and TV</figcaption></figure>
+      <figure class="w5">{{img consult-room | Seating area behind a glass panel next to a long hallway with a wood slat ceiling | (max-width:46rem) 100vw, 42vw}}<figcaption>Seating behind the glass, beside the main hallway</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="river">
+  <div class="wrap sec split wide-right">
+    <div>
+      <h2>Walk through with us</h2>
+      <p style="margin-top:.75rem">Photos only show so much. This video takes you through the clinic.</p>
+    </div>
+    <button class="video" type="button" data-video="soc0ffmfzDY" data-title="A walk through Okotoks Dental">
+      {{img walkthrough-still | | (max-width:46rem) 100vw, 60vw}}
+      <span class="play"><b>Watch the walkthrough</b></span>
+    </button>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="stop"><h2>In the treatment rooms</h2><p>Big windows face the trees, so there is something better to look at than the ceiling.</p></div>
+    <div class="photos tour">
+      <figure class="w5">{{img hallway-artwork | Hallway with herringbone wood floor leading to a large gold and grey painting | (max-width:46rem) 100vw, 42vw}}<figcaption>The hallway, with a painting at the end</figcaption></figure>
+      <figure class="w7">{{img treatment-room-trees | Tan treatment chair with a screen above it and windows on two sides | (max-width:46rem) 100vw, 58vw}}<figcaption>Windows on two sides, with trees outside</figcaption></figure>
+      <figure>{{img treatment-chair-window | Treatment chair and screen beside a floor-to-ceiling window | (max-width:46rem) 100vw, 33vw}}<figcaption>A screen you can see from the chair</figcaption></figure>
+      <figure>{{img treatment-room-corner | Treatment room with a tan chair and a long row of windows | (max-width:46rem) 100vw, 33vw}}<figcaption>A room along the window wall</figcaption></figure>
+      <figure>{{img treatment-room | Treatment room with dark cabinets, a tan chair and a wall-mounted screen | (max-width:46rem) 100vw, 33vw}}<figcaption>Tan chairs and dark cabinets</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec mist">
+  <div class="wrap">
+    <div class="stop"><h2>Behind the scenes</h2><p>A few corners of the clinic where our team works between visits.</p></div>
+    <div class="photos tour">
+      <figure>{{img sterilization-area | Counter with a sink, dark cabinets and a wall with a misty forest print | (max-width:46rem) 100vw, 33vw}}<figcaption>Counter and cabinets beside the forest wall</figcaption></figure>
+      <figure>{{img hallway-workstation | Workstation built into dark cabinets in the hallway, across from a forest print | (max-width:46rem) 100vw, 33vw}}<figcaption>A computer station tucked into the hallway</figcaption></figure>
+      <figure>{{img team-office | Office with navy cabinets, desks and a round black table with a plant | (max-width:46rem) 100vw, 33vw}}<figcaption>The office, with a round table and a few plants</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="book-strip river"><div class="wrap"><h2>See it in person</h2><div class="actions"><a class="btn" href="{{booking}}">Book online</a><a class="btn plain" href="tel:+14039386684">Call 403-938-6684</a></div></div></section>
