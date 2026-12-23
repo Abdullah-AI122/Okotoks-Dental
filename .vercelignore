@@ -1,0 +1,7 @@
+# Working files that should not be public
+.plot
+src
+wp-theme
+build.py
+*.md
+.gitignore
