@@ -1,12 +1,16 @@
-/* COLOURS: change these lines to recolour the whole site */
+/* COLOURS, taken from the client's design: change these lines to recolour the whole site */
 :root{
-  --primary:#1b1b1b;      /* buttons */
-  --primary-dark:#3a3a3a; /* button hover */
-  --dark:#1b1b1b;         /* headings, footer */
-  --brand:#2b6f93;        /* clinic blue: tagline, links, emergency band */
-  --tint:#f5f5f5;         /* pale section background */
-  --text:#4a4a4a;         /* body text */
-  --line:#e0e0e0;
+  --primary:#2f6f8f;      /* buttons: clinic blue */
+  --primary-dark:#245a76; /* button hover */
+  --dark:#2f3234;         /* dark text on light buttons, dark sections */
+  --deep:#232628;         /* footer, dark review card, the hero Call button */
+  --heading:#646060;      /* headings and big figures */
+  --brand:#2f6f8f;        /* clinic blue: tagline, links, badges */
+  --sky:#a9d2e6;          /* light blue accent on dark backgrounds */
+  --tint:#f6f5f2;         /* warm pale section background */
+  --text:#646060;         /* body text */
+  --soft:#55595d;         /* small print */
+  --line:#e2dfd9;
   --radius:22px;
   --edge:clamp(20px,8vw,150px); /* space at the left and right of every section: about 100-150px on laptops and desktops, 20px on phones */
 }
@@ -18,21 +22,18 @@ html{scroll-behavior:smooth;scroll-padding-top:110px}
 body{margin:0;font:18px/1.6 "Fira Sans",Arial,sans-serif;color:var(--text);background:#fff}
 img,iframe{max-width:100%;display:block;border:0}
 img{height:auto}
-h1,h2,h3{color:var(--dark);line-height:1.2;margin:0 0 12px;font-weight:600;text-wrap:balance}
+h1,h2,h3{color:var(--heading);font-family:"Playfair Display",Georgia,serif;line-height:1.2;margin:0 0 12px;font-weight:400;text-wrap:balance}
 h1,h2{font-weight:400;letter-spacing:-.01em}
 h1{font-size:clamp(38px,3.9vw,62px)}
 h2{font-size:clamp(30px,3.6vw,44px)}
 h3{font-size:22px}
 p{margin:0 0 16px}
 a{color:var(--brand)}
-:focus-visible{outline:3px solid #f2a900;outline-offset:3px;border-radius:4px}
+:focus-visible{outline:3px solid #f0b43a;outline-offset:3px;border-radius:4px}
 .wrap{margin-inline:var(--edge)}
 section{padding:64px 0}
-/* grey sections fade softly into the white ones above and below */
-.tint{--fade:120px;background:linear-gradient(#fff,var(--tint) var(--fade),var(--tint) calc(100% - var(--fade)),#fff)}
-.tint.first{background:linear-gradient(var(--tint) calc(100% - var(--fade)),#fff)}
-.tint:has(+.urgent:not([hidden])){background:linear-gradient(#fff,var(--tint) var(--fade))}
-@media (max-width:700px){.tint{--fade:80px}}
+/* tinted sections: one solid colour with clean edges, no fade */
+.tint{background:var(--tint)}
 .head{max-width:860px;margin:0 auto 36px;text-align:center}
 .head p{margin:0;text-wrap:pretty}
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:12px 18px;z-index:50}
@@ -68,7 +69,7 @@ nav .btn{min-width:0;padding:10px 18px;font-size:17px;margin-left:8px;white-spac
 .tag{font:700 clamp(34px,3.6vw,52px)/1.2 "Dancing Script",cursive;color:var(--brand);margin:0 0 16px}
 .hero p.lead{font-size:20px;margin:0 auto 26px;max-width:600px;color:#fff}
 .hero .btns .btn{border-color:#fff;background:#fff;color:var(--dark)}
-.hero .btns .btn.alt{background:var(--dark);border-color:var(--dark);color:#fff}
+.hero .btns .btn.alt{background:var(--deep);border-color:var(--deep);color:#fff}
 .hero .btns .btn.alt:hover{background:var(--primary-dark);border-color:var(--primary-dark)}
 .hero .btns .btn:hover{background:var(--dark);border-color:var(--dark);color:#fff}
 /* photo cards with a white information box, the two in the middle a little taller */
@@ -166,18 +167,18 @@ details>div{padding:0 22px 6px}
 
 .team{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
 .pills{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:32px}
-.pills button,.view-all{min-height:48px;padding:10px 24px;border:0;border-radius:30px;background:#fff;color:#1b1b1b;font:400 17px "Fira Sans",Arial,sans-serif;cursor:pointer}
+.pills button,.view-all{min-height:48px;padding:10px 24px;border:0;border-radius:30px;background:#fff;color:var(--dark);font:400 17px "Fira Sans",Arial,sans-serif;cursor:pointer}
 .pills button:hover{background:#e4e4e4}
-.pills button[aria-pressed=true],.view-all{background:#1b1b1b;color:#fff}
+.pills button[aria-pressed=true],.view-all{background:var(--primary);color:#fff}
 .view-all{min-width:240px;min-height:54px;font-weight:600;font-size:18px}
 .view-all:hover{background:#3a3a3a}
 .doc[hidden],.view-all[hidden]{display:none}
 .doc img{width:100%;aspect-ratio:1/1.05;object-fit:cover;object-position:50% 25%;border-radius:18px;margin-bottom:16px}
 /* every team photo has the same scalloped edge (the shape is in index.html) */
 
-.doc h3{margin-bottom:4px;font-weight:400;color:#1b1b1b}
+.doc h3{margin-bottom:4px;font-weight:400;color:var(--heading)}
 .doc p{margin:0;color:#666}
-.doc b{color:#1b1b1b;font-weight:400}
+.doc b{color:var(--heading);font-weight:400}
 
 .also{text-align:center;margin:20px 0 0}
 
@@ -201,7 +202,7 @@ details>div{padding:0 22px 6px}
 .wait .round{opacity:0;transform:scale(.8)}
 
 /* emergency band: a window onto a photo that stays still while the page scrolls (clip-path + fixed also works on iPhones) */
-.urgent{position:relative;clip-path:inset(0);background:#1b1b1b;color:#fff;padding:32px 0}
+.urgent{position:relative;clip-path:inset(0);background:var(--deep);color:#fff;padding:32px 0}
 .urgent::before{content:"";position:fixed;inset:0;height:100vh;height:100lvh;background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),url(../images/web/treatment-room-trees-1800.webp) center/cover no-repeat;pointer-events:none}
 @media (max-width:700px){.urgent::before{background-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.62)),url(../images/web/treatment-room-corner-windows-1000.webp)}}
 .urgent .wrap{position:relative;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
@@ -261,7 +262,7 @@ form .btn{margin:6px 0 14px}
 form p{margin:0}
 .small{font-size:16px}
 
-footer{background:var(--dark);color:#d9d9d9;padding:64px 0 28px}
+footer{background:var(--deep);color:#d6d4d0;padding:64px 0 28px}
 footer .cols{display:grid;grid-template-columns:1.25fr .85fr 1fr 1.7fr;gap:40px clamp(28px,3vw,56px);margin-bottom:44px}
 footer .flogo{margin-bottom:18px}
 footer li a{text-decoration:none}
@@ -377,12 +378,12 @@ header .logo img{mix-blend-mode:multiply}
 .rv blockquote{flex:1;margin:0 0 18px;color:var(--dark);font-size:18px;line-height:1.5;transition:color .3s}
 .rv blockquote::before{content:"\201C"}
 .rv blockquote::after{content:"\201D"}
-.rv-mark{align-self:flex-end;width:46px;height:38px;margin:-8px 0 14px;fill:var(--dark);transform:rotate(180deg);transition:fill .3s}
+.rv-mark{align-self:flex-end;width:46px;height:38px;margin:-8px 0 14px;fill:var(--sky);transform:rotate(180deg);transition:fill .3s}
 .rv figcaption{display:flex;align-items:center;gap:14px}
 .rv figcaption b{display:block;color:var(--dark);font-size:19px;font-weight:600;transition:color .3s}
 .rv small{display:flex;align-items:center;gap:6px;font-size:15px;color:#777}
 .rv-g{width:52px;height:auto}
-.rv.feat,.rv:hover{border-color:var(--dark);background:linear-gradient(160deg,#1b1b1b 40%,#3d3d3d);color:#cfcfcf}
+.rv.feat,.rv:hover{border-color:var(--deep);background:linear-gradient(160deg,var(--deep) 40%,#3a3f42);color:#d6d4d0}
 .rv-track:hover .rv.feat:not(:hover){border-color:var(--line);background:#fff;color:var(--text)}
 .rv.feat blockquote,.rv:hover blockquote,.rv.feat figcaption b,.rv:hover figcaption b{color:#fff}
 .rv-track:hover .rv.feat:not(:hover) blockquote,.rv-track:hover .rv.feat:not(:hover) figcaption b{color:var(--dark)}
@@ -419,7 +420,7 @@ header .logo img{mix-blend-mode:multiply}
 /* the same size as the call button in the emergency band */
 .reel-main .reel-tag{position:absolute;left:24px;bottom:24px;z-index:1;width:auto;border-color:#fff;background:#fff;color:var(--dark);transition:background-color .2s,border-color .2s,color .2s}
 .reel-main:hover .reel-tag{background:var(--dark);border-color:var(--dark);color:#fff}
-.reel-main:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+.reel-main:focus-visible{outline:3px solid #f0b43a;outline-offset:3px}
 @media (max-width:700px){.reel-main{aspect-ratio:4/3;border-radius:18px}.reel-main img{object-position:18% 45%}.reel-main .reel-tag{left:14px;right:14px;bottom:14px}}
 @media (prefers-reduced-motion:reduce){.reel-main img{transition:none}.reel-main:hover img{transform:none}}
 
@@ -438,7 +439,7 @@ header .logo img{mix-blend-mode:multiply}
 .bento .more{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:rgba(20,30,38,.55);color:#fff;font-size:22px;font-weight:600;backdrop-filter:blur(2px);transition:background-color .3s}
 .bento button:hover .more{background:rgba(43,111,147,.7)}
 .bento li:nth-child(5) .cap{display:none}
-.bento button:focus-visible{outline:3px solid #f2a900;outline-offset:3px}
+.bento button:focus-visible{outline:3px solid #f0b43a;outline-offset:3px}
 @media (max-width:760px){
   #tour{padding-block:44px}
   .bento{grid-template-columns:1fr 1fr;grid-template-rows:auto;gap:10px}
@@ -469,6 +470,11 @@ header .logo img{mix-blend-mode:multiply}
 @media (max-width:600px){#tour-pop .slide{width:44px;height:44px}#tour-pop .prev{left:8px}#tour-pop .next{right:8px}}
 @media (prefers-reduced-motion:reduce){.bento img{transition:none}.bento button:hover img{transform:none}}
 
+/* Fees: a dark section, as in the client's design */
+#fees{background:var(--dark)}
+#fees .head h2,#fees .head p{color:#fff}
+#fees .head p{opacity:.85}
+
 /* Why choose us: centred heading and story, then the doctors' photo on the left and four big figures on the right, the same height */
 #about{padding:48px 0}
 #about .head{margin-bottom:28px}
@@ -479,7 +485,7 @@ header .logo img{mix-blend-mode:multiply}
 .why-stats{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:0 clamp(20px,2.4vw,36px);margin:0;padding:0;list-style:none;flex:1}
 .why-stats li{display:flex;flex-direction:column;justify-content:center;padding:16px 0;border-top:1px solid var(--line)}
 .why-stats li:nth-child(n+3){border-bottom:1px solid var(--line)}
-.why-stats b{color:var(--dark);font-size:clamp(36px,3.4vw,50px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
+.why-stats b{font-family:"Playfair Display",Georgia,serif;color:var(--heading);font-size:clamp(36px,3.4vw,50px);font-weight:400;line-height:1.05;letter-spacing:-.02em}
 .why-stats span{margin-top:8px;font-size:16px;line-height:1.45}
 .why .btns .btn{min-width:0;flex:0 0 auto;min-height:50px;padding:10px 30px;font-size:17px}
 .why-pic{position:relative;margin:0;min-height:360px}
@@ -488,7 +494,7 @@ header .logo img{mix-blend-mode:multiply}
 .float small{display:block;color:var(--text);font-size:13px}
 .rate{left:-22px;bottom:-22px;transition:transform .2s}
 .rate:hover{transform:translateY(-3px)}
-.rate>b{font-size:32px;font-weight:500;line-height:1}
+.rate>b{font-family:"Playfair Display",Georgia,serif;font-size:32px;font-weight:400;line-height:1}
 .rate .stars{width:84px;height:16px;margin-bottom:3px}
 .rate>img{width:52px;margin-left:4px;padding-left:12px;border-left:1px solid var(--line);box-sizing:content-box}
 .crew{top:18px;right:-20px}
