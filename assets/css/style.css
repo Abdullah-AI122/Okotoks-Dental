@@ -263,8 +263,26 @@ form p{margin:0}
 .small{font-size:16px}
 
 footer{background:var(--deep);color:#d6d4d0;padding:64px 0 28px}
+/* footer: a faint clinic photo behind it, and the "Ready to be cared for like family?" row on top */
+footer{position:relative;overflow:hidden}
+footer .fbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.16;pointer-events:none}
+footer>.wrap{position:relative;z-index:1}
+.fcta{display:flex;justify-content:space-between;align-items:center;gap:20px 32px;flex-wrap:wrap;padding-bottom:44px;margin-bottom:48px;border-bottom:1px solid rgba(255,255,255,.16)}
+footer .fcta h2{margin:0;color:#fff;font-size:clamp(28px,3.4vw,40px)}
+.fcta .btn{min-width:0;padding-inline:28px}
+.fcta .btn svg{width:18px;height:18px}
+.btn.ghost{background:#fff;border-color:#fff;color:var(--dark)}
+.btn.ghost:hover{background:var(--tint);border-color:var(--tint);color:var(--dark)}
+/* back to top button */
+.totop{position:fixed;right:20px;bottom:24px;z-index:29;display:grid;place-items:center;width:52px;height:52px;padding:0;border:2px solid rgba(255,255,255,.85);border-radius:50%;background:var(--primary);color:#fff;box-shadow:0 10px 26px rgba(20,40,52,.35);cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .3s,transform .3s,background-color .25s}
+.totop.on{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{background:var(--primary-dark);transform:translateY(-3px)}
+@media (max-width:600px){.totop{right:14px;bottom:84px;width:48px;height:48px}.fcta{padding-bottom:32px;margin-bottom:32px}.fcta .btns{width:100%}.fcta .btn{flex:1 1 100%}}
 footer .cols{display:grid;grid-template-columns:1.25fr .85fr 1fr 1.7fr;gap:40px clamp(28px,3vw,56px);margin-bottom:44px}
-footer .flogo{margin-bottom:18px}
+footer .flogo{margin-bottom:14px}
+/* footer tagline under the logo */
+.ftag{margin:0 0 18px;color:#fff;font:400 22px/1.2 "Playfair Display",Georgia,serif}
+.ftag .tag{display:block;margin:4px 0 0;font-size:30px;color:var(--sky)}
 footer li a{text-decoration:none}
 footer li a:hover{text-decoration:underline}
 .fcontact li{display:flex;align-items:center;gap:12px;padding:6px 0}
@@ -470,10 +488,29 @@ header .logo img{mix-blend-mode:multiply}
 @media (max-width:600px){#tour-pop .slide{width:44px;height:44px}#tour-pop .prev{left:8px}#tour-pop .next{right:8px}}
 @media (prefers-reduced-motion:reduce){.bento img{transition:none}.bento button:hover img{transform:none}}
 
-/* Fees: a dark section, as in the client's design */
-#fees{background:var(--dark)}
-#fees .head h2,#fees .head p{color:#fff}
-#fees .head p{opacity:.85}
+/* Insurance and fees: a dark band with a faint clinic photo, the promise on the left and four white cards on the right */
+.ins{position:relative;overflow:hidden;background:var(--dark);color:#fff}
+.ins-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.14;pointer-events:none}
+.ins-grid{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:clamp(32px,5vw,72px);align-items:center}
+.ins h2{color:#fff;font-size:clamp(32px,3.6vw,46px)}
+.ins-text p{margin:0;color:#fff;opacity:.85;font-size:19px;max-width:460px}
+.ins-text .btns{margin-top:28px}
+.ins-text .btn{min-width:0;padding-inline:28px}
+.ins-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:18px;margin:0;padding:0;list-style:none}
+/* each card is cut by a real notch in its top-left corner, so the photo behind shows through it; the number sits in the notch */
+.ins-cards li{--nw:84px;--nh:76px;--r:22px;position:relative;z-index:0;display:flex;flex-direction:column;padding:96px 26px 26px;color:var(--text);transition:transform .3s,filter .3s}
+/* the card shape: one drawn corner piece with the notch, plus the rest of the card, so there are no seams */
+.ins-cards li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:var(--r);background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='106' height='98'%3E%3Cpath d='M106 0V98H0A22 22 0 0 1 22 76H62A22 22 0 0 0 84 54V22A22 22 0 0 1 106 0Z'/%3E%3C/svg%3E") 0 0/106px 98px no-repeat,linear-gradient(#000 0 0) 106px 0/100% 100% no-repeat,linear-gradient(#000 0 0) 0 98px/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='106' height='98'%3E%3Cpath d='M106 0V98H0A22 22 0 0 1 22 76H62A22 22 0 0 0 84 54V22A22 22 0 0 1 106 0Z'/%3E%3C/svg%3E") 0 0/106px 98px no-repeat,linear-gradient(#000 0 0) 106px 0/100% 100% no-repeat,linear-gradient(#000 0 0) 0 98px/100% 100% no-repeat}
+/* on hover: the card lifts with a soft shadow, no border */
+.ins-cards li:hover{transform:translateY(-4px);filter:drop-shadow(0 16px 18px rgba(0,0,0,.28))}
+.ins-num{position:absolute;left:0;top:0;width:calc(var(--nw) - 14px);height:calc(var(--nh) - 14px)}
+.ins-num b{display:grid;place-items:center;width:100%;height:100%;border-radius:var(--r);background:var(--brand);color:#fff;font:400 26px/1 "Playfair Display",Georgia,serif;transition:filter .3s}
+.ins-ico{position:absolute;right:24px;top:22px;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--tint);color:var(--brand)}
+.ins-ico svg{width:26px;height:26px}
+.ins-cards h3{margin:0 0 8px;font-size:23px}
+.ins-cards p{margin:0;font-size:16px;line-height:1.55}
+@media (max-width:1000px){.ins-grid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:560px){.ins-cards{grid-template-columns:minmax(0,1fr)}.ins-cards li{padding:92px 20px 22px}.ins-text .btn{flex:1 1 100%}}
 
 /* Why choose us: centred heading and story, then the doctors' photo on the left and four big figures on the right, the same height */
 #about{padding:48px 0}
